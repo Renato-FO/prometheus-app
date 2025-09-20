@@ -1,0 +1,20 @@
+{
+  "name": "prometheus-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^38.1.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.0",
+    "sysmetrics": "^1.0.1"
+  }
+}

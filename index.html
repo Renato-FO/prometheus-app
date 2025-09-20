@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' './node_modules/chart.js/dist/chart.umd.js'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <title>Prometheus Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --card-bg: #2c2c2c;
+            --text-color: #e0e0e0;
+            --primary-color: #00aaff;
+            --label-color: #888888;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-bg);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .header h1 span {
+            color: var(--primary-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart-card {
+            grid-column: 1 / -1;
+            height: 350px;
+            /* Correção: Adicionada uma altura fixa */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card canvas {
+            flex-grow: 1;
+            min-height: 0;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .metric .label {
+            color: var(--label-color);
+        }
+
+        .metric .value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><span>Prometheus</span> Dashboard</h1>
+        </header>
+
+        <div class="card chart-card">
+            <h2>CPU Usage (%) - Real Time</h2>
+            <canvas id="cpuChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>CPU Information</h2>
+            <div class="metric">
+                <span class="label">Usage:</span>
+                <span class="value"><span id="cpuUsage">0</span>%</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAM Information</h2>
+            <div class="metric">
+                <span class="label">Total:</span>
+                <span class="value"><span id="ramTotal">0</span> MB</span>
+            </div>
+            <div class="metric">
+                <span class="label">Used:</span>
+                <span class="value"><span id="ramUsed">0</span> MB</span>
+            </div>
+            <div class="metric">
+                <span class="label">Free:</span>
+                <span class="value"><span id="ramFree">0</span> MB</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>GPU Information</h2>
+            <div class="metric">
+                <span class="label">VRAM Total:</span>
+                <span class="value"><span id="vramTotal">0</span> MB</span>
+            </div>
+            <div class="metric">
+                <span class="label">VRAM Used:</span>
+                <span class="value"><span id="vramUsed">0</span> MB</span>
+            </div>
+            <div class="metric">
+                <span class="label">Usage:</span>
+                <span class="value"><span id="memoryPercentage">0</span>%</span>
+            </div>
+            <div class="metric">
+                <span class="label">Temperature:</span>
+                <span class="value"><span id="temperature">0</span> °C</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="./node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="./renderer.js"></script>
+</body>
+
+</html>
